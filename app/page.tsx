@@ -4,37 +4,37 @@ import { useEffect, useState } from "react";
 
 const titleChars = Array.from("EUPHORIA '27");
 const titleOrigins = [
-  [-43, -25, -28, -44, 12, -12], [-22, 32, 5, 42, -5, 12],
-  [14, -39, 29, -24, 8, -12], [39, 16, 42, -12, 12, 2],
-  [-35, 8, -42, -22, -10, -7], [25, 36, 10, 44, 3, 12],
-  [-12, -44, -31, -34, -5, -10], [44, -16, 32, 28, 10, 8],
-  [-28, 39, -45, 16, -4, 5], [32, -34, 7, -44, 5, 12],
-  [-40, -4, -22, 24, -5, -8], [8, 44, 39, 20, 5, 8],
+  [30, -2, 24, -29, 8, -5], [25, 2, 12, -36, 5, 4],
+  [20, -2, -5, -38, -2, -4], [15, 2, -19, -32, -5, 3],
+  [10, -2, -31, -18, -8, -4], [5, 2, -34, 3, -3, 4],
+  [0, -2, -27, 23, 0, -3], [-5, 2, -14, 34, 5, 3],
+  [-10, -2, 5, 37, 7, -4], [-15, 2, 21, 30, 3, 4],
+  [-20, -2, 33, 15, -4, -3], [-25, 2, 35, -6, -3, 4],
 ];
 
 function IntroCosmos() {
   return <svg className="intro-cosmos" viewBox="0 0 1000 720" aria-hidden="true">
     <defs>
-      <radialGradient id="introAura"><stop stopColor="#ffe3ab" stopOpacity=".36"/><stop offset=".2" stopColor="#ff8fc7" stopOpacity=".25"/><stop offset=".55" stopColor="#9a62ff" stopOpacity=".12"/><stop offset="1" stopColor="#321660" stopOpacity="0"/></radialGradient>
-      <linearGradient id="introSpiral"><stop stopColor="#ffe7ad"/><stop offset=".34" stopColor="#ff9c9a"/><stop offset=".66" stopColor="#ec78d7"/><stop offset="1" stopColor="#9a6cff"/></linearGradient>
-      <filter id="introBloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
-      <filter id="introSparkBloom" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="6"/></filter>
+      <radialGradient id="introAura"><stop stopColor="#fff5d2" stopOpacity=".72"/><stop offset=".08" stopColor="#ffd06f" stopOpacity=".62"/><stop offset=".2" stopColor="#ff8c9e" stopOpacity=".42"/><stop offset=".4" stopColor="#df61dc" stopOpacity=".25"/><stop offset=".68" stopColor="#8b5cff" stopOpacity=".13"/><stop offset="1" stopColor="#321660" stopOpacity="0"/></radialGradient>
+      <radialGradient id="introCore"><stop stopColor="#fffdf0"/><stop offset=".12" stopColor="#fff1bd" stopOpacity=".98"/><stop offset=".28" stopColor="#ffc66a" stopOpacity=".82"/><stop offset=".56" stopColor="#ff79a9" stopOpacity=".35"/><stop offset="1" stopColor="#a450f3" stopOpacity="0"/></radialGradient>
+      <linearGradient id="introSpiral"><stop stopColor="#fff3c7"/><stop offset=".2" stopColor="#ffbd67"/><stop offset=".45" stopColor="#ff8a9d"/><stop offset=".7" stopColor="#e976da"/><stop offset="1" stopColor="#9a6cff"/></linearGradient>
+      <filter id="introBloom" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="22"/></filter>
+      <filter id="introSparkBloom" x="-150%" y="-150%" width="400%" height="400%"><feGaussianBlur stdDeviation="7"/></filter>
     </defs>
-    <circle className="intro-portal-aura" cx="500" cy="360" r="320" fill="url(#introAura)"/>
-    <circle className="intro-ripple intro-ripple-a" cx="500" cy="360" r="125" fill="none" stroke="#e8b8ff" strokeWidth="2"/>
-    <circle className="intro-ripple intro-ripple-b" cx="500" cy="360" r="190" fill="none" stroke="#ffb3b2" strokeWidth="1.5"/>
-    <circle className="intro-ripple intro-ripple-c" cx="500" cy="360" r="258" fill="none" stroke="#aa83ff" strokeWidth="1"/>
+    <circle className="intro-portal-aura" cx="500" cy="360" r="330" fill="url(#introAura)"/>
+    <ellipse cx="500" cy="360" rx="250" ry="194" fill="none" stroke="url(#introSpiral)" strokeWidth="11" opacity=".12"/>
+    <circle cx="500" cy="360" r="104" fill="url(#introCore)"/>
     <g transform="translate(500 360)"><g className="intro-portal-swirl">
-      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122 C154 88 174-19 113-99 C40-194-104-178-177-91" fill="none" stroke="url(#introSpiral)" strokeWidth="18" strokeLinecap="round" opacity=".38" filter="url(#introBloom)"/>
-      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122 C154 88 174-19 113-99 C40-194-104-178-177-91" fill="none" stroke="url(#introSpiral)" strokeWidth="5" strokeLinecap="round" opacity=".88"/>
-      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122" fill="none" stroke="#fff1cb" strokeWidth="1.5" strokeLinecap="round" opacity=".8"/>
+      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122 C154 88 174-19 113-99 C40-194-104-178-177-91" fill="none" stroke="url(#introSpiral)" strokeWidth="34" strokeLinecap="round" opacity=".58" filter="url(#introBloom)"/>
+      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122 C154 88 174-19 113-99 C40-194-104-178-177-91" fill="none" stroke="url(#introSpiral)" strokeWidth="10" strokeLinecap="round" opacity=".96"/>
+      <path d="M0 2 C-13-13-37-4-39 17 C-42 49 5 64 39 40 C78 13 70-47 23-68 C-37-95-108-49-111 18 C-115 105-25 151 57 122 C154 88 174-19 113-99" fill="none" stroke="#fff4cb" strokeWidth="2" strokeLinecap="round" opacity=".94"/>
     </g></g>
     <g transform="translate(500 360)"><g className="intro-dust">
       <circle cx="-194" cy="-72" r="3"/><circle cx="-148" cy="126" r="2.5"/><circle cx="-30" cy="-207" r="2"/><circle cx="80" cy="-164" r="3"/><circle cx="183" cy="-55" r="2.5"/><circle cx="145" cy="122" r="2"/><circle cx="-5" cy="195" r="3"/><circle cx="-118" cy="-125" r="2"/><circle cx="100" cy="74" r="2.5"/>
       <path d="M-205 8l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M165-137l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M70 177l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
     </g></g>
-    <circle className="intro-star-core" cx="500" cy="360" r="8" fill="#fff5d4"/>
-    <circle cx="500" cy="360" r="20" fill="#fff2c9" opacity=".55" filter="url(#introSparkBloom)"/>
+    <circle cx="500" cy="360" r="31" fill="#fff2c9" opacity=".68" filter="url(#introSparkBloom)"/>
+    <circle className="intro-star-core" cx="500" cy="360" r="9" fill="#fffdf2"/>
   </svg>;
 }
 
